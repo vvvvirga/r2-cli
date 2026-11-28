@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "r2-cli"
+version = "0.1.0"
+description = "Command line client for Cloudflare R2 (S3-compatible API)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "r2-cli contributors" }]
+keywords = ["cloudflare", "r2", "s3", "cli", "object-storage", "sigv4", "multipart"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Archiving :: Backup",
+    "Topic :: System :: Filesystems",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+r2-cli = "r2cli.cli:main_entry"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "RUF", "PIE", "SIM"]
+# BLE001/S110: the transport layer deliberately swallows errors at the network
+# boundary (connection cleanup) and reports them upstream.
+# RUF001-003: the CLI speaks Chinese, full-width punctuation is intentional.
+ignore = ["BLE001", "S110", "E501", "SIM105", "SIM108", "RUF001", "RUF002", "RUF003"]
